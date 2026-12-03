@@ -2,7 +2,7 @@
 
 **Replication Package: PFTZ Establishment and the Within-City Overseas-Revenue Gap**
 
-版本 / Version: 1.0（2026-12-03）
+版本 / Version: 1.0.1（2026-12-03）
 
 ## 1. 数据可得性与合规边界 / Data Availability and Compliance
 
@@ -106,6 +106,9 @@ stata -b do code/06_ppml_and_boottest.do
 ```
 
 该脚本复现表 11 第 (3) 列 PPML 长窗口与短窗口野聚类自助。Python 端将 PPML 标记为 `locked_external_stata_ppml`，不使用替代估计量冒充。
+
+本地 Stata 18 实测：`ppmlhdfe` 长窗口系数 0.2999、短窗口 LPM 系数 0.0731993；`boottest` 在多重高维固定效应下报 r(198)（`boottest` 不支持多组 absorbed FE 的约束重估），脚本已捕获并明确提示，不伪称自助 p 值已重跑。
+
 
 ## 4. 对账 / Verification
 
