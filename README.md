@@ -58,6 +58,22 @@ CSMAR（国泰安）数据受商业许可约束。代码采用 MIT 协议；**�
 | 表 11 长窗口 | `05_table6_7_8_mech_long.py` | `table11_long.csv` |
 | 表 11 PPML / 野聚类自助 | `06_ppml_and_boottest.do` | Stata 日志（外部锁定） |
 
+
+### 期刊稿与博士论文表号对照 / Journal vs. dissertation table map
+
+| 期刊投稿稿表 | 博士论文表 | 输出脚本 |
+|---|---|---|
+| 表 1 描述性统计 | 表 4 | `02_table1_desc.py` |
+| 表 2 基准 DDD | 表 5 | `03_table2_3_baseline.py` |
+| 表 3 分所有制 DiD | 表 6 | `03_table2_3_baseline.py` |
+| 表 4 事件研究 | 表 7 | `04_table4_5_event_robust.py` |
+| 表 5 稳健性 | 表 8 | `04_table4_5_event_robust.py` |
+| 表 6 规模异质性 | 表 9 | `05_table6_7_8_mech_long.py` |
+| 表 7 银行贷款 | 表 10 | `05_table6_7_8_mech_long.py` |
+| 表 8 长窗口 | 表 11 | `05_table6_7_8_mech_long.py` |
+
+> 期刊稿表号用于配发短文；博士论文表号用于本地终稿。两套表号不同，但锁定系数与对账值完全一致。
+
 脚本文件名沿用“表 1/2/3”的内部编号，实际输出按论文最终表号命名，避免与论文表 1 政策表混淆。
 
 ## 3. 运行 / How to Run
