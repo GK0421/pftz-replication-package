@@ -1,0 +1,22 @@
+# Licensed commercial data: never commit
+data/raw_csmar/*
+!data/raw_csmar/.gitkeep
+data/derived/*
+!data/derived/.gitkeep
+
+# Local run products derived from licensed data
+output/tables/*
+!output/tables/.gitkeep
+output/figures/*
+!output/figures/.gitkeep
+output/logs/*
+!output/logs/.gitkeep
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+!data/raw_csmar/CSMAR_DATA_DICT.md
