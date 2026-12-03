@@ -20,3 +20,7 @@ __pycache__/
 Thumbs.db
 
 !data/raw_csmar/CSMAR_DATA_DICT.md
+
+# internal review data: never commit
+internal_review/
+internal_review_P016.7z
