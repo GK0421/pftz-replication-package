@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the associated paper and this repository."
+title: "Replication Package: PFTZ Establishment and the Within-City Overseas-Revenue Gap"
+authors:
+  - name: "P016 Research Team"
+version: 1.0.1
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/GK0421/pftz-replication-package"
+keywords:
+  - free trade zones
+  - triple difference
+  - overseas revenue
+  - replication

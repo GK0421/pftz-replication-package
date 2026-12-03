@@ -146,3 +146,9 @@ stata -b do code/06_ppml_and_boottest.do
 - 表 11 PPML 与部分银行/锁定结果依赖 Stata 或锁定输出，Python 端明确标记为外部锁定，不伪造。
 - 政策表为论文估计口径的公开整理，不替代国务院公报原文；引用具体文号时请以公报为准。
 - 本包不重新论证论文识别假设；复现的是论文锁定规格，不改变研究设计。
+
+## 9. 双盲评审提示 / Double-Blind Review Note
+
+公开仓库地址包含账号名 `GK0421`，具有个人标识。**匿名评审阶段请勿把仓库链接写入正文、脚注、致谢或数据声明**；送审稿只需平实写明“代码、公开政策底表与复现说明已备妥，可按编辑部要求提供”。论文正式录用后再补公开 URL/DOI。
+
+The public repository URL contains the account name `GK0421`. Do **not** include it in a blinded manuscript, footnote, acknowledgment, or data statement. State only that code and the public policy table are available on request; add the URL/DOI after acceptance.

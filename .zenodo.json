@@ -1,0 +1,11 @@
+{
+  "title": "Replication Package: PFTZ Establishment and the Within-City Overseas-Revenue Gap",
+  "upload_type": "software",
+  "description": "Public code, public PFTZ city policy table, synthetic smoke-test sample, and replication instructions. CSMAR licensed data are not included.",
+  "creators": [{"name": "P016 Research Team"}],
+  "license": "MIT",
+  "keywords": ["free trade zones", "triple difference", "overseas revenue", "replication"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/GK0421/pftz-replication-package", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
