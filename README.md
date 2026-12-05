@@ -2,7 +2,7 @@
 
 **Replication Package: PFTZ Establishment and the Within-City Overseas-Revenue Gap**
 
-版本 / Version: 1.0.1（2026-12-03）
+版本 / Version: 1.0.4（2026-12-05）
 
 ## 1. 数据可得性与合规边界 / Data Availability and Compliance
 
@@ -52,8 +52,8 @@ CSMAR（国泰安）数据受商业许可约束。代码采用 MIT 协议；**�
 | 表 5 基准 DDD | `03_table2_3_baseline.py` | `table5_baseline.csv` |
 | 表 6 分所有制 DiD | `03_table2_3_baseline.py` | `table6_ownership.csv` |
 | 表 7 事件研究 | `04_table4_5_event_robust.py` | `table7_event.csv` |
-| 表 8 稳健性矩阵 | `04_table4_5_event_robust.py` | `table8_robustness.csv` |
-| 表 9 规模异质性 | `05_table6_7_8_mech_long.py` | `table9_size.csv` |
+| 表 8 稳健性矩阵 | `04_table4_5_event_robust.py` | `table8_robustness.csv`、`table8_stacked.csv` |
+| 表 9 规模异质性（含连续规模交互） | `05_table6_7_8_mech_long.py` | `table9_size.csv` |
 | 表 10 银行贷款 | `05_table6_7_8_mech_long.py` | `table10_bank.csv` |
 | 表 11 长窗口 | `05_table6_7_8_mech_long.py` | `table11_long.csv` |
 | 表 11 PPML / 野聚类自助 | `06_ppml_and_boottest.do` | Stata 日志（外部锁定） |
@@ -67,8 +67,8 @@ CSMAR（国泰安）数据受商业许可约束。代码采用 MIT 协议；**�
 | 表 2 基准 DDD | 表 5 | `03_table2_3_baseline.py` |
 | 表 3 分所有制 DiD | 表 6 | `03_table2_3_baseline.py` |
 | 表 4 事件研究 | 表 7 | `04_table4_5_event_robust.py` |
-| 表 5 稳健性 | 表 8 | `04_table4_5_event_robust.py` |
-| 表 6 规模异质性 | 表 9 | `05_table6_7_8_mech_long.py` |
+| 表 5 稳健性（含堆叠式分批 DDD） | 表 8 | `04_table4_5_event_robust.py` |
+| 表 6 规模异质性（含连续规模交互） | 表 9 | `05_table6_7_8_mech_long.py` |
 | 表 7 银行贷款 | 表 10 | `05_table6_7_8_mech_long.py` |
 | 表 8 长窗口 | 表 11 | `05_table6_7_8_mech_long.py` |
 
@@ -85,7 +85,7 @@ python -m pip install -r requirements.txt
 python 00_master.py
 ```
 
-`00_master.py` 依次执行清洗、描述统计、基准/分所有制、事件研究/稳健性、规模异质性与长窗口、绘图与对账。输出写入 `output/tables/`、`output/figures/`、`output/logs/`。若 `data/raw_csmar/S1_统一面板.parquet` 存在，`01_clean_panel.py` 会重建清洗面板；否则会自动复制合成样本并进入 **SMOKE_ONLY** 语法试跑。
+`00_master.py` 依次执行清洗、描述统计、基准/分所有制、事件研究/稳健性（含堆叠式分批 DDD）、规模异质性与连续规模交互、长窗口、绘图与对账。输出写入 `output/tables/`、`output/figures/`、`output/logs/`。若 `data/raw_csmar/S1_统一面板.parquet` 存在，`01_clean_panel.py` 会重建清洗面板；否则会自动复制合成样本并进入 **SMOKE_ONLY** 语法试跑。
 
 ### 3.2 公开包语法试跑
 
@@ -115,9 +115,11 @@ stata -b do code/06_ppml_and_boottest.do
 `code/08_verify_replication.py` 将重跑输出与 `data/derived/verified_stats.json` 逐项比较，输出 `output/logs/replication_verify.json`。完整内审包本次实跑结果为：
 
 - `status: FULL_REPLICATION`
-- `checks: 28`
+- `checks: 37`
 - `total_failures: 0`
 - 表 11 第 (3) 列 PPML 标记 `locked_external_stata_ppml`
+- 表 8 新增堆叠式 DDD（口径 A/B；当前城市与冻结城市两种聚类）
+- 表 9 新增中位数分组全交互差异与连续规模交互（含 `NegSize×year` 控制）
 
 对账容差为系数/标准误 0.0006（论文三位小数舍入范围内）；不修改锁定系数，不用合成数据替代真实结果。
 

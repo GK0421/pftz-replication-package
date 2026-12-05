@@ -61,12 +61,47 @@ else:
             exp = next((x for x in v["表8"]["rows"] if x["setting"] == key), None)
             if exp:
                 fails += cmp("table8", spec, r.iloc[0] if len(r) else None, exp)
+    # table8 stacked DDD (current and frozen-city clustering)
+    d = get("table8_stacked.csv", None)
+    if d is not None:
+        for mode, key in [("A", "堆叠式三重差分（严格从未获批对照）"), ("B", "堆叠式三重差分（含后期未处理对照）")]:
+            exp = next((x for x in v["表8"].get("stacked", []) if x["setting"] == key), None)
+            if exp:
+                r = d[(d["mode"] == mode) & (d["cluster"] == "city_y")]
+                fails += cmp("table8", f"stacked_{mode}", r.iloc[0] if len(r) else None, exp)
+                rp = d[(d["mode"] == mode) & (d["cluster"] == "pre_city")]
+                if len(rp):
+                    fails += cmp("table8", f"stacked_{mode}_pre_city", rp.iloc[0],
+                                 {"coef": exp["coef"], "se": exp["pre_city_se"], "N": exp["N"]})
+
     # table9
     d = get("table9_size.csv", None)
     if d is not None:
         for sample, key in [("small","小规模企业"),("nonsmall","非小规模企业")]:
             r = d[d["sample"] == sample]
             fails += cmp("table9", sample, r.iloc[0] if len(r) else None, v["表9"]["columns"][key])
+    # table10
+    # table9 formal group difference and continuous size interaction
+    if d is not None:
+        rd = d[d["sample"] == "difference"]
+        expd = v["表9"].get("formal_group_difference")
+        if len(rd) and expd:
+            fails += cmp("table9", "difference", rd.iloc[0], expd)
+        rc = d[d["sample"] == "continuous"]
+        expc = v["表9"].get("columns", {}).get("连续规模交互")
+        if len(rc) and expc:
+            fails += cmp("table9", "continuous_tx", rc.iloc[0], expc)
+            fails += cmp("table9", "continuous_interaction",
+                         {"coef": rc.iloc[0].get("interaction_coef"), "se": rc.iloc[0].get("interaction_se"), "N": rc.iloc[0].get("N")},
+                         {"coef": expc["interaction_coef"], "se": expc["interaction_se"], "N": expc["interaction_N"]})
+        rb = d[d["sample"] == "continuous_baseline"]
+        expb = v["表9"].get("continuous_baseline_sample")
+        if len(rb) and expb:
+            fails += cmp("table9", "continuous_baseline_tx", rb.iloc[0], expb)
+            fails += cmp("table9", "continuous_baseline_interaction",
+                         {"coef": rb.iloc[0].get("interaction_coef"), "se": rb.iloc[0].get("interaction_se"), "N": rb.iloc[0].get("N")},
+                         {"coef": expb["interaction_coef"], "se": expb["interaction_se"], "N": expb["N"]})
+
     # table10
     d = get("table10_bank.csv", None)
     if d is not None and len(d) and d.iloc[0].get("status") == "ok":
