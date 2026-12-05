@@ -4,6 +4,8 @@
 
 版本 / Version: 1.0.4（2026-12-05）
 
+公开版本 / Public release: https://github.com/GK0421/pftz-replication-package/releases/tag/v1.0.4
+
 ## 1. 数据可得性与合规边界 / Data Availability and Compliance
 
 本包分为**公开代码包**与**内审完整包**。
